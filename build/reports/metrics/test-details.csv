@@ -1,0 +1,12 @@
+class,name,status,duration_seconds
+com.example.tests.CheckboxesTest,"Переключить чекбокс 0, ожидается состояние=true",PASSED,8.392
+com.example.tests.CheckboxesTest,"Переключить чекбокс 1, ожидается состояние=false",PASSED,2.248
+com.example.tests.DropdownTest$OptionSelection,Выбор и проверка опции: Option 1,PASSED,2.228
+com.example.tests.DropdownTest$OptionSelection,Выбор и проверка опции: Option 2,PASSED,2.231
+com.example.tests.DynamicLoadingTest,Ожидаемый текст: Hello World!,PASSED,9.49
+com.example.tests.LoginTest,"Невалидный вход: логин="""", пароль=""SuperSecretPassword!"", ожидание=""Your username is invalid!""",PASSED,3.052
+com.example.tests.LoginTest,"Невалидный вход: логин=""tomsmith"", пароль="""", ожидание=""Your password is invalid!""",PASSED,2.657
+com.example.tests.LoginTest,"Невалидный вход: логин=""wronguser"", пароль=""wrongpass"", ожидание=""Your username is invalid!""",PASSED,2.744
+com.example.tests.LoginTest,Вход с валидными данными успешен,PASSED,2.859
+com.example.tests.LoginTest,Вход с невалидными данными завершается ошибкой,PASSED,2.828
+com.example.tests.NestedNavigationTest$LoginLogoutFlow,Полный цикл входа и выхода,PASSED,3.43

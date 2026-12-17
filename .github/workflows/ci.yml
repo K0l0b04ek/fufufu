@@ -1,0 +1,90 @@
+
+name: The Internet Automation Tests
+
+on:
+  push:
+    branches:
+      - main
+      - master
+      - develop
+
+  pull_request:
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  automation-tests:
+
+    name: UI Automation Tests
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 20
+
+    steps:
+
+      # 1. Получение исходного кода
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2. Установка Java
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      # 3. Настройка Gradle
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      # 4. Установка Chrome
+      - name: Setup Chrome
+        uses: browser-actions/setup-chrome@v1
+
+      # 5. Проверка Gradle Wrapper
+      - name: Grant execute permission
+        run: chmod +x ./gradlew
+
+      # 6. Запуск тестов
+      - name: Run automated tests
+        run: |
+          ./gradlew clean test \
+            --no-daemon \
+            --stacktrace
+
+      # 7. Генерация Allure Report
+      - name: Generate Allure Report
+        if: always()
+        continue-on-error: true
+        run: |
+          if [ -d "build/allure-results" ] && \
+             [ "$(find build/allure-results -type f | wc -l)" -gt 0 ]; then
+            ./gradlew allureReport --no-daemon
+          else
+            echo "Allure results not found"
+          fi
+
+      # 8. Сбор метрик
+      - name: Collect test metrics
+        if: always()
+        run: |
+          python3 scripts/collect_metrics.py
+
+      # 9. Сохранение отчётов
+      - name: Upload test artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports-${{ github.run_number }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            build/test-results/test/
+            build/reports/tests/test/
+            build/reports/allure-report/
+            build/allure-results/
+            build/reports/metrics/

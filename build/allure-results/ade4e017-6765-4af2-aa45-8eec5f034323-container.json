@@ -1,0 +1,1 @@
+{"uuid":"ade4e017-6765-4af2-aa45-8eec5f034323","name":"Тесты динамической загрузки","children":["a55d2adc-62e3-4904-9a29-e00c9d2ada0f"],"befores":[{"name":"configureSelenide","status":"passed","stage":"finished","steps":[],"attachments":[],"parameters":[],"start":1797546015435,"stop":1797546015435}],"afters":[],"start":1797546015435,"stop":1797546025047}

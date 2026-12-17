@@ -1,0 +1,1 @@
+{"uuid":"597258cd-b2d7-4831-a4be-947888e239ce","name":"Тесты навигации и цепочки вызовов","children":["dd97038d-838a-4dfa-9389-36d5f6397a0a"],"befores":[{"name":"configureSelenide","status":"passed","stage":"finished","steps":[],"attachments":[],"parameters":[],"start":1797546039298,"stop":1797546039298}],"afters":[],"start":1797546039298,"stop":1797546042754}

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Цикл: вход → защищённая зона → выход → возврат на логин" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-17T22:20:39.298Z" hostname="kostya-10n" time="3.442">
+  <properties/>
+  <testcase name="Полный цикл входа и выхода" classname="com.example.tests.NestedNavigationTest$LoginLogoutFlow" time="3.43">
+    <properties>
+      <property name="name" value="setUp"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="5d05b8e8-393d-48b8-8edb-b39c77d48eec"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="5d05b8e8-393d-48b8-8edb-b39c77d48eec"/>
+      <property name="name" value="tearDown"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="daea178c-109a-43c2-9281-c62ab5a65038"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="daea178c-109a-43c2-9281-c62ab5a65038"/>
+    </properties>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[Dec 18, 2026 1:20:39 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 159
+]]></system-err>
+</testsuite>

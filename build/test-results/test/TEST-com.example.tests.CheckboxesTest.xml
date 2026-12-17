@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Тесты чекбоксов" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-17T22:19:59.696Z" hostname="kostya-10n" time="11.191">
+  <properties>
+    <property name="name" value="configureSelenide"/>
+    <property name="allure.fixture" value="prepare"/>
+    <property name="event" value="start"/>
+    <property name="uuid" value="03856c7e-651b-443c-a370-d03bf0eb6dcc"/>
+    <property name="allure.fixture" value="prepare"/>
+    <property name="event" value="stop"/>
+    <property name="uuid" value="03856c7e-651b-443c-a370-d03bf0eb6dcc"/>
+  </properties>
+  <testcase name="Переключить чекбокс 0, ожидается состояние=true" classname="com.example.tests.CheckboxesTest" time="8.392">
+    <properties>
+      <property name="name" value="setUp"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="a28efb80-ee62-43fe-bd76-7cfbdfc33abf"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="a28efb80-ee62-43fe-bd76-7cfbdfc33abf"/>
+      <property name="allure.parameter" value="arg0"/>
+      <property name="value" value="0"/>
+      <property name="allure.parameter" value="arg1"/>
+      <property name="value" value="true"/>
+      <property name="name" value="tearDown"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="f5da448e-f6c1-490b-86cb-e484dd52a055"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="f5da448e-f6c1-490b-86cb-e484dd52a055"/>
+    </properties>
+  </testcase>
+  <testcase name="Переключить чекбокс 1, ожидается состояние=false" classname="com.example.tests.CheckboxesTest" time="2.248">
+    <properties>
+      <property name="name" value="setUp"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="58a6f633-aec0-440c-b159-4f78c2c3a719"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="58a6f633-aec0-440c-b159-4f78c2c3a719"/>
+      <property name="allure.parameter" value="arg0"/>
+      <property name="value" value="1"/>
+      <property name="allure.parameter" value="arg1"/>
+      <property name="value" value="false"/>
+      <property name="name" value="tearDown"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="8cfe0778-0427-458e-87c8-459607d9af66"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="8cfe0778-0427-458e-87c8-459607d9af66"/>
+    </properties>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[Dec 18, 2026 1:20:05 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 159
+Dec 18, 2026 1:20:08 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 159
+]]></system-err>
+</testsuite>

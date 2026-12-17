@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Тесты логина" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-17T22:20:25.051Z" hostname="kostya-10n" time="14.23">
+  <properties>
+    <property name="name" value="configureSelenide"/>
+    <property name="allure.fixture" value="prepare"/>
+    <property name="event" value="start"/>
+    <property name="uuid" value="4bbfb233-63cf-4f77-b7ac-f22c953ee60f"/>
+    <property name="allure.fixture" value="prepare"/>
+    <property name="event" value="stop"/>
+    <property name="uuid" value="4bbfb233-63cf-4f77-b7ac-f22c953ee60f"/>
+  </properties>
+  <testcase name="Невалидный вход: логин=&quot;&quot;, пароль=&quot;SuperSecretPassword!&quot;, ожидание=&quot;Your username is invalid!&quot;" classname="com.example.tests.LoginTest" time="3.052">
+    <properties>
+      <property name="name" value="setUp"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="7af2e684-24c1-44a1-906f-f2ec75dbb9af"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="7af2e684-24c1-44a1-906f-f2ec75dbb9af"/>
+      <property name="allure.parameter" value="arg0"/>
+      <property name="value" value="ALLURE_REPORT_ENTRY_BLANK_PREFIX__"/>
+      <property name="allure.parameter" value="arg1"/>
+      <property name="value" value="SuperSecretPassword!"/>
+      <property name="allure.parameter" value="arg2"/>
+      <property name="value" value="Your username is invalid!"/>
+      <property name="name" value="tearDown"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="68cf3c8f-33c0-437b-87f5-3ab8d283da58"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="68cf3c8f-33c0-437b-87f5-3ab8d283da58"/>
+    </properties>
+  </testcase>
+  <testcase name="Невалидный вход: логин=&quot;tomsmith&quot;, пароль=&quot;&quot;, ожидание=&quot;Your password is invalid!&quot;" classname="com.example.tests.LoginTest" time="2.657">
+    <properties>
+      <property name="name" value="setUp"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="f1e3da58-c4f5-4815-a0ab-107e7b9d0c14"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="f1e3da58-c4f5-4815-a0ab-107e7b9d0c14"/>
+      <property name="allure.parameter" value="arg0"/>
+      <property name="value" value="tomsmith"/>
+      <property name="allure.parameter" value="arg1"/>
+      <property name="value" value="ALLURE_REPORT_ENTRY_BLANK_PREFIX__"/>
+      <property name="allure.parameter" value="arg2"/>
+      <property name="value" value="Your password is invalid!"/>
+      <property name="name" value="tearDown"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="be38bec1-b001-49b9-be41-d774c5614c05"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="be38bec1-b001-49b9-be41-d774c5614c05"/>
+    </properties>
+  </testcase>
+  <testcase name="Невалидный вход: логин=&quot;wronguser&quot;, пароль=&quot;wrongpass&quot;, ожидание=&quot;Your username is invalid!&quot;" classname="com.example.tests.LoginTest" time="2.744">
+    <properties>
+      <property name="name" value="setUp"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="78719d2e-de91-40ac-a14c-7a8476e2bf76"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="78719d2e-de91-40ac-a14c-7a8476e2bf76"/>
+      <property name="allure.parameter" value="arg0"/>
+      <property name="value" value="wronguser"/>
+      <property name="allure.parameter" value="arg1"/>
+      <property name="value" value="wrongpass"/>
+      <property name="allure.parameter" value="arg2"/>
+      <property name="value" value="Your username is invalid!"/>
+      <property name="name" value="tearDown"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="51fa8427-4316-4607-8bb4-5adabd39be24"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="51fa8427-4316-4607-8bb4-5adabd39be24"/>
+    </properties>
+  </testcase>
+  <testcase name="Вход с валидными данными успешен" classname="com.example.tests.LoginTest" time="2.859">
+    <properties>
+      <property name="name" value="setUp"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="b31bdbf2-dbaa-40ec-a392-3e38458b8d05"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="b31bdbf2-dbaa-40ec-a392-3e38458b8d05"/>
+      <property name="name" value="tearDown"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="07b67a8d-3e47-49a2-b54c-904f7a9e9ddc"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="07b67a8d-3e47-49a2-b54c-904f7a9e9ddc"/>
+    </properties>
+  </testcase>
+  <testcase name="Вход с невалидными данными завершается ошибкой" classname="com.example.tests.LoginTest" time="2.828">
+    <properties>
+      <property name="name" value="setUp"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="4c1b8e4e-3710-4592-8756-521911dcd2b8"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="4c1b8e4e-3710-4592-8756-521911dcd2b8"/>
+      <property name="name" value="tearDown"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="8b402f94-ffc7-4db6-9097-1fd57169d62f"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="8b402f94-ffc7-4db6-9097-1fd57169d62f"/>
+    </properties>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[Dec 18, 2026 1:20:25 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 159
+Dec 18, 2026 1:20:28 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 159
+Dec 18, 2026 1:20:31 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 159
+Dec 18, 2026 1:20:33 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 159
+Dec 18, 2026 1:20:36 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 159
+]]></system-err>
+</testsuite>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Проверка выбора опций" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-17T22:20:10.910Z" hostname="kostya-10n" time="4.498">
+  <properties/>
+  <testcase name="Выбор и проверка опции: Option 1" classname="com.example.tests.DropdownTest$OptionSelection" time="2.228">
+    <properties>
+      <property name="name" value="setUp"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="7e76da2c-0454-4b2b-ba48-e0a7a981d5f2"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="7e76da2c-0454-4b2b-ba48-e0a7a981d5f2"/>
+      <property name="allure.parameter" value="arg0"/>
+      <property name="value" value="Option 1"/>
+      <property name="name" value="tearDown"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="43dd1664-1ab0-4110-9803-418bc1f71ada"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="43dd1664-1ab0-4110-9803-418bc1f71ada"/>
+    </properties>
+  </testcase>
+  <testcase name="Выбор и проверка опции: Option 2" classname="com.example.tests.DropdownTest$OptionSelection" time="2.231">
+    <properties>
+      <property name="name" value="setUp"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="fa100aa5-d639-4a7f-8de5-569b4d5f8c82"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="fa100aa5-d639-4a7f-8de5-569b4d5f8c82"/>
+      <property name="allure.parameter" value="arg0"/>
+      <property name="value" value="Option 2"/>
+      <property name="name" value="tearDown"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="73790d3c-93a9-4777-be0d-e4a322c6f571"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="73790d3c-93a9-4777-be0d-e4a322c6f571"/>
+    </properties>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[Dec 18, 2026 1:20:11 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 159
+Dec 18, 2026 1:20:13 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 159
+]]></system-err>
+</testsuite>

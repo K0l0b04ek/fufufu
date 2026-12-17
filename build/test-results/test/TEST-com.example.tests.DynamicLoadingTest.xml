@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Тесты динамической загрузки" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-17T22:20:15.434Z" hostname="kostya-10n" time="9.523">
+  <properties>
+    <property name="name" value="configureSelenide"/>
+    <property name="allure.fixture" value="prepare"/>
+    <property name="event" value="start"/>
+    <property name="uuid" value="40e8d9d4-2e57-46eb-b005-b9178c0a487e"/>
+    <property name="allure.fixture" value="prepare"/>
+    <property name="event" value="stop"/>
+    <property name="uuid" value="40e8d9d4-2e57-46eb-b005-b9178c0a487e"/>
+  </properties>
+  <testcase name="Ожидаемый текст: Hello World!" classname="com.example.tests.DynamicLoadingTest" time="9.49"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[Dec 18, 2026 1:20:15 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 159
+]]></system-err>
+</testsuite>
