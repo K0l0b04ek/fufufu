@@ -54,6 +54,12 @@ for xml_file in RESULTS_DIR.glob("TEST-*.xml"):
             "duration_seconds": round(duration, 3)
         })
 
+slowest_tests = sorted(
+    test_details,
+    key=lambda test: test["duration_seconds"],
+    reverse=True
+)[:5]
+
 executed = summary["total"] - summary["skipped"]
 
 summary["success_rate"] = (
@@ -117,5 +123,15 @@ with open(
         f"- Average duration: "
         f"{summary['average_duration_seconds']} sec\n"
     )
+    file.write("\n## Top 5 slowest tests\n\n")
+    file.write("| Test | Duration | Status |\n")
+    file.write("|---|---:|---|\n")
+
+    for test in slowest_tests:
+        file.write(
+            f"| {test['name']} "
+            f"| {test['duration_seconds']} sec "
+            f"| {test['status']} |\n"
+        )
 
 print(json.dumps(summary, indent=4, ensure_ascii=False))

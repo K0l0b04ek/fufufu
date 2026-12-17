@@ -73,6 +73,53 @@ jobs:
         if: always()
         run: |
           python3 scripts/collect_metrics.py
+      
+      - name: Publish metrics to GitHub Summary
+        if: always()
+        run: |
+          if [ -f build/reports/metrics/summary.json ]; then
+            python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+
+          with open(
+              "build/reports/metrics/summary.json",
+              encoding="utf-8"
+          ) as f:
+              m = json.load(f)
+
+          status = (
+              "PASSED"
+              if m["failed"] == 0 and m["errors"] == 0
+              else "FAILED"
+          )
+
+          print("# UI Automation — Test Report")
+          print(f"**Build status:** {status}")
+          print()
+          print("| Metric | Value |")
+          print("|---|---:|")
+          print(f"| Total tests | {m['total']} |")
+          print(f"| Passed | {m['passed']} |")
+          print(f"| Failed | {m['failed']} |")
+          print(f"| Errors | {m['errors']} |")
+          print(f"| Skipped | {m['skipped']} |")
+          print(f"| Success rate | {m['success_rate']}% |")
+          print(
+              f"| Total duration | "
+              f"{m['duration_seconds']} sec |"
+          )
+          print(
+              f"| Average duration | "
+              f"{m['average_duration_seconds']} sec |"
+          )
+          print()
+          print(
+              "[Download detailed CSV](../actions)"
+          )
+          PY
+          else
+            echo "## Metrics unavailable" >> "$GITHUB_STEP_SUMMARY"
+          fi
 
       # 9. Сохранение отчётов
       - name: Upload test artifacts
