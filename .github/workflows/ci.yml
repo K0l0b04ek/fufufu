@@ -1,15 +1,9 @@
-
 name: The Internet Automation Tests
 
 on:
   push:
-    branches:
-      - main
-      - master
-      - develop
-
+    branches: [main, master, develop]
   pull_request:
-
   workflow_dispatch:
 
 permissions:
@@ -17,111 +11,91 @@ permissions:
 
 jobs:
   automation-tests:
-
     name: UI Automation Tests
-
     runs-on: ubuntu-latest
-
     timeout-minutes: 20
 
     steps:
-
-      # 1. Получение исходного кода
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
-      # 2. Установка Java
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
 
-      # 3. Настройка Gradle
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      # 4. Установка Chrome
       - name: Setup Chrome
         uses: browser-actions/setup-chrome@v1
 
-      # 5. Проверка Gradle Wrapper
+      # Restore the latest history snapshot for this branch. A unique key is
+      # used below so every successful workflow can save a new snapshot.
+      - name: Restore metrics and Allure history
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            .metrics-history
+            .allure-history
+          key: ${{ runner.os }}-test-history-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            ${{ runner.os }}-test-history-${{ github.ref_name }}-
+
       - name: Grant execute permission
         run: chmod +x ./gradlew
 
-      # 6. Запуск тестов
       - name: Run automated tests
-        run: |
-          ./gradlew clean test \
-            --no-daemon \
-            --stacktrace
+        id: tests
+        continue-on-error: true
+        run: ./gradlew clean test --no-daemon --stacktrace
 
-      # 7. Генерация Allure Report
+      - name: Prepare previous Allure history
+        if: always()
+        run: |
+          if [ -d .allure-history ] && [ -d build/allure-results ]; then
+            mkdir -p build/allure-results/history
+            cp -R .allure-history/. build/allure-results/history/
+          fi
+
       - name: Generate Allure Report
         if: always()
         continue-on-error: true
         run: |
-          if [ -d "build/allure-results" ] && \
-             [ "$(find build/allure-results -type f | wc -l)" -gt 0 ]; then
+          if [ -d build/allure-results ] && [ "$(find build/allure-results -type f | wc -l)" -gt 0 ]; then
             ./gradlew allureReport --no-daemon
+            if [ -d build/reports/allure-report/history ]; then
+              mkdir -p .allure-history
+              cp -R build/reports/allure-report/history/. .allure-history/
+            fi
           else
-            echo "Allure results not found"
+            echo "Allure results not found; report was not generated."
           fi
 
-      # 8. Сбор метрик
-      - name: Collect test metrics
+      - name: Collect test metrics and update history
+        if: always()
+        run: python3 scripts/collect_metrics.py --history-file .metrics-history/history.json
+
+      - name: Publish metrics to GitHub Actions Summary
         if: always()
         run: |
-          python3 scripts/collect_metrics.py
-      
-      - name: Publish metrics to GitHub Summary
-        if: always()
-        run: |
-          if [ -f build/reports/metrics/summary.json ]; then
-            python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
-          import json
-
-          with open(
-              "build/reports/metrics/summary.json",
-              encoding="utf-8"
-          ) as f:
-              m = json.load(f)
-
-          status = (
-              "PASSED"
-              if m["failed"] == 0 and m["errors"] == 0
-              else "FAILED"
-          )
-
-          print("# UI Automation — Test Report")
-          print(f"**Build status:** {status}")
-          print()
-          print("| Metric | Value |")
-          print("|---|---:|")
-          print(f"| Total tests | {m['total']} |")
-          print(f"| Passed | {m['passed']} |")
-          print(f"| Failed | {m['failed']} |")
-          print(f"| Errors | {m['errors']} |")
-          print(f"| Skipped | {m['skipped']} |")
-          print(f"| Success rate | {m['success_rate']}% |")
-          print(
-              f"| Total duration | "
-              f"{m['duration_seconds']} sec |"
-          )
-          print(
-              f"| Average duration | "
-              f"{m['average_duration_seconds']} sec |"
-          )
-          print()
-          print(
-              "[Download detailed CSV](../actions)"
-          )
-          PY
+          if [ -f build/reports/metrics/summary.md ]; then
+            cat build/reports/metrics/summary.md >> "$GITHUB_STEP_SUMMARY"
           else
-            echo "## Metrics unavailable" >> "$GITHUB_STEP_SUMMARY"
+            echo "## Test metrics unavailable" >> "$GITHUB_STEP_SUMMARY"
+            echo "No metrics report was generated." >> "$GITHUB_STEP_SUMMARY"
           fi
 
-      # 9. Сохранение отчётов
+      - name: Save metrics and Allure history
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            .metrics-history
+            .allure-history
+          key: ${{ runner.os }}-test-history-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+
       - name: Upload test artifacts
         if: always()
         uses: actions/upload-artifact@v4
@@ -135,3 +109,8 @@ jobs:
             build/reports/allure-report/
             build/allure-results/
             build/reports/metrics/
+            .metrics-history/history.json
+
+      - name: Fail workflow if tests failed
+        if: always() && steps.tests.outcome == 'failure'
+        run: exit 1
