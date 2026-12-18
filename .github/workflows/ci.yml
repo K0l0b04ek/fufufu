@@ -22,8 +22,9 @@ jobs:
     name: UI Automation Tests
     runs-on: ubuntu-latest
     timeout-minutes: 25
-    outputs:
-      publish: ${{ steps.report.outputs.publish }}
+    # contents: write нужен, чтобы отчёт можно было запушить в ветку gh-pages
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout repository
@@ -155,32 +156,21 @@ jobs:
             build/reports/metrics/
             .metrics-history/history.json
 
-      # Отчёт Allure для GitHub Pages (только ветка по умолчанию, не PR)
-      - name: Upload Allure report for GitHub Pages
+      # Публикация Allure-отчёта в ветку gh-pages (Settings -> Pages -> Deploy from a branch).
+      # Только ветка по умолчанию, не PR. Выполняется и при падении тестов:
+      # именно тогда отчёт нужнее всего. force_orphan хранит в gh-pages один коммит.
+      - name: Publish Allure report to gh-pages
         if: always() && steps.report.outputs.publish == 'true'
-        uses: actions/upload-pages-artifact@v4
+        uses: peaceiris/actions-gh-pages@v4
         with:
-          path: build/reports/allure-report/allureReport
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: build/reports/allure-report/allureReport
+          force_orphan: true
+          commit_message: "Allure report: run #${{ github.run_number }}"
 
       - name: Fail workflow if tests or quality gate failed
         if: always() && (steps.tests.outcome == 'failure' || steps.metrics.outcome == 'failure')
         run: |
           echo "tests: ${{ steps.tests.outcome }}, quality gate: ${{ steps.metrics.outcome }}"
           exit 1
-
-  deploy-report:
-    name: Publish Allure dashboard
-    needs: automation-tests
-    # Отчёт публикуем даже если тесты упали: именно тогда он нужнее всего
-    if: always() && needs.automation-tests.outputs.publish == 'true'
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4

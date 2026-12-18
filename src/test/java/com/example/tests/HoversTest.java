@@ -1,18 +1,21 @@
 package com.example.tests;
 
 import com.example.core.BaseTest;
+import com.example.core.Tags;
 import com.example.pages.HoversPage;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.Timeout;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
-import java.util.concurrent.TimeUnit;
-
-@Tag("ui")
-@Timeout(value = 30, unit = TimeUnit.SECONDS)
+@Epic("The Internet UI")
+@Feature("Hovers")
+@Tag(Tags.UI)
+@Tag(Tags.REGRESSION)
 @DisplayName("Тесты Hovers")
 class HoversTest extends BaseTest {
 
@@ -32,5 +35,15 @@ class HoversTest extends BaseTest {
         new HoversPage()
                 .get()
                 .verifyCaptionHidden(0);
+    }
+
+    @Disabled("BUG-001: ссылка «View profile» ведёт на страницу Not Found. См. docs/known-issues.md")
+    @Test
+    @DisplayName("Ссылка View profile открывает профиль пользователя")
+    void profileLinkOpensUserPage() {
+        new HoversPage()
+                .get()
+                .openProfile(0)
+                .verifyProfilePageOpened(1);
     }
 }

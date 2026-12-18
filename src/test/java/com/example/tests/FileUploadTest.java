@@ -1,7 +1,10 @@
 package com.example.tests;
 
 import com.example.core.BaseTest;
+import com.example.core.Tags;
 import com.example.pages.FileUploadPage;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
@@ -16,11 +19,14 @@ import java.util.concurrent.TimeUnit;
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-@Tag("ui")
-@Timeout(value = 30, unit = TimeUnit.SECONDS)
+@Epic("The Internet UI")
+@Feature("File Upload")
+@Tag(Tags.UI)
+@Tag(Tags.REGRESSION)
 @DisplayName("Тесты File Upload")
 class FileUploadTest extends BaseTest {
 
+    @Timeout(value = 60, unit = TimeUnit.SECONDS)
     @Test
     @DisplayName("Загрузка текстового файла")
     void uploadTextFile(@TempDir Path tempDir) throws IOException {

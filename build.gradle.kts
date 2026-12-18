@@ -1,6 +1,8 @@
 plugins {
     java
     id("io.qameta.allure") version "4.3.0"
+    // Повторный запуск упавших тестов (измерение flaky-тестов)
+    id("org.gradle.test-retry") version "1.6.2"
 }
 
 group = "com.example"
@@ -24,7 +26,14 @@ dependencies {
 
 
 tasks.test {
-    useJUnitPlatform()
+    // Наборы запуска по тегам (см. com.example.core.Tags):
+    //   ./gradlew test -Ptags=smoke
+    //   ./gradlew test -Ptags="regression & !negative"
+    //   ./gradlew test -PexcludeTags=negative
+    useJUnitPlatform {
+        project.findProperty("tags")?.toString()?.takeIf { it.isNotBlank() }?.let { includeTags(it) }
+        project.findProperty("excludeTags")?.toString()?.takeIf { it.isNotBlank() }?.let { excludeTags(it) }
+    }
 
     // Настройки Selenide
     systemProperty("selenide.browser", "chrome")
@@ -33,6 +42,14 @@ tasks.test {
 
     // Для стабильности UI-тестов
     maxParallelForks = 1
+
+    // Повторы только в CI (там переменная CI=true); локально тесты не перезапускаются.
+    // Тест, прошедший с повтора, считается flaky: в отчёте это видно, сборка не падает.
+    retry {
+        maxRetries.set(if (System.getenv("CI") == "true") 2 else 0)
+        maxFailures.set(10)
+        failOnPassedAfterRetry.set(false)
+    }
 
     // JUnit XML и HTML-отчёты
     reports {

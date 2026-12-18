@@ -1,7 +1,10 @@
 package com.example.tests;
 
 import com.example.core.BaseTest;
+import com.example.core.Tags;
 import com.example.pages.DynamicLoadingPage;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.Tag;
@@ -14,7 +17,10 @@ import java.util.concurrent.TimeUnit;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-@Tag("ui")
+@Epic("The Internet UI")
+@Feature("Dynamic Loading")
+@Tag(Tags.UI)
+@Tag(Tags.REGRESSION)
 @DisplayName("Тесты динамической загрузки")
 class DynamicLoadingTest extends BaseTest {
 

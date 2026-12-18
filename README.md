@@ -36,10 +36,14 @@
 ├── .github/
 │   └── workflows/
 │       └── ci.yml              # GitHub Actions pipeline
+├── allure/
+│   └── categories.json         # Категории падений для Allure
 ├── docs/
-│   └── coverage-matrix.md      # Матрица функционального покрытия
+│   ├── coverage-matrix.md      # Матрица функционального покрытия
+│   └── quality-metrics.md      # Описание метрик покрытия и стабильности
 ├── scripts/
-│   └── collect_metrics.py      # Сбор метрик и история запусков
+│   ├── collect_metrics.py      # Метрики покрытия и стабильности, quality gate
+│   └── prepare_allure_results.py  # Environment/Executor/Categories/history для Allure
 ├── src/
 │   └── test/                   # UI-тесты, Page Objects и тестовая инфраструктура
 ├── build.gradle.kts
@@ -78,68 +82,106 @@ gradlew.bat clean test
 build/reports/tests/test/index.html
 ```
 
-## Allure report
+## Теги и наборы запуска
 
-После выполнения тестов сгенерируйте Allure-отчёт:
+Теги описаны в `com.example.core.Tags` (константы, чтобы не ошибиться в названии):
+
+| Тег | Что входит |
+|---|---|
+| `ui` | все UI-тесты |
+| `regression` | полный набор: все тестовые классы |
+| `smoke` | быстрый набор критичных сценариев (валидный логин, Basic Auth, удаление элемента, JS Alert, чекбокс) |
+| `negative` | негативные сценарии (неверный логин) |
+
+Запуск наборов:
 
 ```bash
+./gradlew test -Ptags=smoke                      # только smoke
+./gradlew test -Ptags=regression                 # полный регресс
+./gradlew test -Ptags="regression & !negative"   # регресс без негативных
+./gradlew test -Ptags="smoke | negative"         # smoke или negative
+./gradlew test -PexcludeTags=negative            # исключить тег
+
+./gradlew test --tests "com.example.tests.LoginTest"        # один класс
+./gradlew test --tests "com.example.tests.*"                # пакет
+./gradlew test --tests "*LoginTest.loginWithValidCredentials"  # один метод
+```
+
+В CI набор можно выбрать при ручном запуске: Actions → The Internet Automation Tests → Run workflow → поле `tags`. Пустое поле означает все тесты. Теги также видны в Allure у каждого теста.
+
+### Таймауты
+
+Глобальные таймауты заданы в `src/test/resources/junit-platform.properties`: 45 секунд на тест, 30 секунд на lifecycle-методы (`@BeforeAll`, `@AfterEach` и т. п.). Аннотация `@Timeout` на классе или методе переопределяет их: например, `FileUploadTest` разрешает 60 секунд, а `LoginTest` ограничивает тесты 30 секундами. К динамическим тестам (`@TestFactory`) таймауты JUnit не применяются.
+
+### Отключённые тесты
+
+Тест, заблокированный известным дефектом, помечается `@Disabled("BUG-NNN: ...")`. Список дефектов и шаблон баг-репорта — в [`docs/known-issues.md`](docs/known-issues.md). Такие тесты попадают в отчёты как skipped и не учитываются в success rate.
+
+## Allure-дашборд
+
+После тестов отчёт собирается командой:
+
+```bash
+python3 scripts/collect_metrics.py            # метрики (нужны для виджета Environment)
+python3 scripts/prepare_allure_results.py     # environment, executor, categories, история
 ./gradlew allureReport
 ```
 
-В CI результаты тестов, Allure report и дополнительные отчёты сохраняются как GitHub Actions artifact. Откройте нужный workflow run и скачайте artifact `test-reports-*`.
+Готовый отчёт лежит в `build/reports/allure-report/allureReport/`. Открывать `index.html` через `file://` нельзя (браузер блокирует загрузку данных), поэтому смотрите отчёт из CI на GitHub Pages либо локально: `./gradlew allureServe`.
+
+В CI дашборд публикуется на GitHub Pages: `https://<owner>.github.io/<repo>/` (ссылка есть в Job Summary).
+**Один раз включите:** Settings → Pages → Source: **GitHub Actions**. Если деплой отклоняется правилами environment, добавьте `main` в Settings → Environments → `github-pages` → Deployment branches.
+
+Что показывает дашборд:
+
+| Виджет / вкладка | Источник |
+|---|---|
+| Overview: статусы, Trend, Duration, Retries | результаты + `history/` из прошлых запусков |
+| Behaviors | аннотации `@Epic("The Internet UI")` и `@Feature(...)` на тестовых классах |
+| Categories | `allure/categories.json`: таймауты, «элемент не найден», дефекты продукта, дефекты тестов |
+| Environment | браузер, ветка, коммит, функциональное покрытие, success rate, число flaky |
+| Executors | ссылка на конкретный запуск в GitHub Actions |
+| Graph / Timeline | стандартные виджеты Allure |
 
 ## CI pipeline
 
-Workflow расположен в `.github/workflows/ci.yml` и запускается:
+Workflow `.github/workflows/ci.yml` запускается при push в `main`/`master`/`develop`, на pull request, вручную и **каждую ночь (03:00 UTC)** — ночные прогоны накапливают историю стабильности.
 
-- при push в `main`, `master` или `develop`;
-- при создании или обновлении pull request;
-- вручную через `workflow_dispatch`.
+1. Получает код, ставит JDK 17, Gradle и Chrome.
+2. Восстанавливает историю метрик и Allure из GitHub Actions cache.
+3. Запускает UI-тесты. В CI упавшие тесты перезапускаются до 2 раз (`org.gradle.test-retry`); тест, прошедший с повтора, считается **flaky**.
+4. `scripts/collect_metrics.py` считает метрики покрытия и стабильности и проверяет quality gate.
+5. `scripts/prepare_allure_results.py` добавляет в результаты Environment, Executor, Categories и историю.
+6. `./gradlew allureReport` строит отчёт; история сохраняется для следующего запуска.
+7. Метрики попадают в Job Summary, всё загружается как artifact `test-reports-*`.
+8. На ветке по умолчанию отчёт публикуется на GitHub Pages отдельным job `deploy-report` (даже если тесты упали).
 
-Pipeline выполняет следующие шаги:
+Результат тестов не скрывается: шаги отчётов выполняются всегда, после чего workflow завершается ошибкой, если упали тесты или не прошёл quality gate.
 
-1. Получает исходный код.
-2. Устанавливает JDK 17 и настраивает Gradle.
-3. Устанавливает Chrome.
-4. Восстанавливает историю метрик и Allure из GitHub Actions cache.
-5. Запускает UI-тесты.
-6. Генерирует Allure report и переносит историю предыдущего отчёта.
-7. Собирает метрики и публикует Markdown-сводку в GitHub Actions Job Summary.
-8. Сохраняет историю для следующего запуска и загружает отчёты как artifact.
+## Метрики покрытия и стабильности
 
-Результат тестов не скрывается: даже если тесты упали, шаги формирования отчётов и метрик выполняются, после чего workflow завершается с ошибкой.
+Подробности и формулы — в [`docs/quality-metrics.md`](docs/quality-metrics.md). Кратко:
 
-## Метрики и история запусков
-
-Скрипт `scripts/collect_metrics.py` читает Gradle JUnit XML из `build/test-results/test/` и формирует:
-
-| Файл | Содержание |
+| Метрика | Как считается |
 |---|---|
-| `summary.json` | Сводные метрики текущего запуска |
-| `summary.md` | Читаемый Markdown-отчёт |
-| `test-details.csv` | Статус и длительность каждого теста |
-| `history.json` | История последних 20 запусков |
-| `history.csv` | История запусков в табличном формате |
+| Функциональное покрытие | автоматизированные сценарии / все сценарии в `docs/coverage-matrix.md` |
+| Success rate | (passed + flaky) / выполненные |
+| Первая попытка (stability) | passed без повторов / выполненные |
+| Flaky rate | прошли только с повтора / выполненные |
+| Нестабильные тесты | доля прогонов, где тест упал или потребовал повтор (последние 20 запусков) |
 
-Собираемые показатели:
+Пороги quality gate задаются в `ci.yml`: success rate ≥ 90%, flaky rate ≤ 10%, функциональное покрытие ≥ 50%.
 
-- общее количество тестов;
-- passed, failed, errors и skipped;
-- success rate среди выполненных (не skipped) тестов;
-- общая и средняя длительность;
-- пять самых медленных тестов;
-- средний success rate по сохранённой истории;
-- P95 суммарной длительности тестов по сохранённой истории (это не wall-clock длительность всего CI job).
+Локально метрики и отчёты находятся в `build/reports/metrics/` (`summary.md`, `summary.json`, `test-details.csv`, `history.csv`).
 
-История хранится в GitHub Actions cache отдельно для каждой ветки. Это удобно для учебного проекта, но cache не является долговременным хранилищем: GitHub может удалять неиспользуемые cache entries. Для постоянного аудита историю следует дополнительно сохранять как artifact или переносить в отдельное хранилище.
-
-Метрики отражают результаты тестового набора, а не процент покрытия исходного кода приложения. Flaky rate отдельно не рассчитывается: для достоверной оценки flaky-тестов нужна повторная стратегия запуска и анализ разных исходов одного и того же теста.
+Важно: это функциональное покрытие по матрице, а не покрытие кода приложения; для сайта, который тестируется снаружи, покрытие кода неприменимо. История хранится в GitHub Actions cache, который GitHub может очистить; для долговременного хранения используйте artifact.
 
 ## Где смотреть результаты
 
-1. **GitHub Actions → конкретный запуск → Summary** — краткая таблица метрик и история.
-2. **GitHub Actions → Artifacts → `test-reports-*`** — JUnit XML, Gradle HTML report, Allure report и файлы метрик.
-3. **Локально** — `build/reports/metrics/` и `build/reports/tests/test/`.
+1. **Allure-дашборд на GitHub Pages** — основной отчёт с трендами.
+2. **GitHub Actions → запуск → Summary** — таблицы покрытия и стабильности.
+3. **GitHub Actions → Artifacts → `test-reports-*`** — JUnit XML, Gradle HTML, Allure, метрики.
+4. **Локально** — `build/reports/metrics/`, `build/reports/tests/test/`.
 
 ## Примечание
 
