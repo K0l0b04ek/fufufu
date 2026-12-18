@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Тесты Basic Auth" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-18T00:59:12.218Z" hostname="kostya-10n" time="2.363">
+  <properties>
+    <property name="name" value="configureSelenide"/>
+    <property name="allure.fixture" value="prepare"/>
+    <property name="event" value="start"/>
+    <property name="uuid" value="2c0bf111-830d-4185-bc54-cdee286bd158"/>
+    <property name="allure.fixture" value="prepare"/>
+    <property name="event" value="stop"/>
+    <property name="uuid" value="2c0bf111-830d-4185-bc54-cdee286bd158"/>
+  </properties>
+  <testcase name="Успешная авторизация с корректными учётными данными" classname="com.example.tests.BasicAuthTest" time="2.354">
+    <properties>
+      <property name="name" value="setUp"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="5537c0a8-c940-4a59-b478-35426e25a8a4"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="5537c0a8-c940-4a59-b478-35426e25a8a4"/>
+      <property name="name" value="tearDown"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="0df58a2a-5f34-4ddc-ba05-4773ec27dde8"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="0df58a2a-5f34-4ddc-ba05-4773ec27dde8"/>
+    </properties>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[Dec 18, 2026 3:59:12 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 159
+]]></system-err>
+</testsuite>

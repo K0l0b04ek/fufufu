@@ -1,10 +1,9 @@
 package com.example.pages;
 
-import com.codeborne.selenide.SelenideElement;
+import com.example.elements.Button;
+import com.example.elements.Label;
 import io.qameta.allure.Step;
 
-import static com.codeborne.selenide.Condition.text;
-import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.open;
 
@@ -14,8 +13,8 @@ import static com.codeborne.selenide.Selenide.open;
  */
 public class DynamicLoadingPage extends BasePage<DynamicLoadingPage> {
 
-    private final SelenideElement startButton = $("#start button");
-    private final SelenideElement finishText = $("#finish h4");
+    private final Button startButton = new Button($("#start button"));
+    private final Label finishText = new Label($("#finish h4"));
 
     @Override
     protected void load() {
@@ -24,7 +23,7 @@ public class DynamicLoadingPage extends BasePage<DynamicLoadingPage> {
 
     @Override
     public void isLoaded() {
-        startButton.shouldBe(visible);
+        startButton.shouldBeVisible();
     }
 
     @Step("Нажатие кнопки Start")
@@ -35,7 +34,7 @@ public class DynamicLoadingPage extends BasePage<DynamicLoadingPage> {
 
     @Step("Ожидание завершения загрузки и проверка текста: {expectedText}")
     public DynamicLoadingPage waitForCompletion(String expectedText) {
-        finishText.shouldBe(visible).shouldHave(text(expectedText));
+        finishText.shouldHaveText(expectedText);
         return this;
     }
 
@@ -47,7 +46,7 @@ public class DynamicLoadingPage extends BasePage<DynamicLoadingPage> {
 
     @Step("Проверка, что элемент результата отображается")
     public DynamicLoadingPage verifyFinishElementVisible() {
-        finishText.shouldBe(visible);
+        finishText.shouldBeVisible();
         return this;
     }
 }

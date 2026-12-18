@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Тесты Hovers" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-18T00:59:34.716Z" hostname="kostya-10n" time="9.775">
+  <properties>
+    <property name="name" value="configureSelenide"/>
+    <property name="allure.fixture" value="prepare"/>
+    <property name="event" value="start"/>
+    <property name="uuid" value="7272497e-cb2c-4623-a1a7-1a4ebd3d8789"/>
+    <property name="allure.fixture" value="prepare"/>
+    <property name="event" value="stop"/>
+    <property name="uuid" value="7272497e-cb2c-4623-a1a7-1a4ebd3d8789"/>
+  </properties>
+  <testcase name="Без наведения подпись скрыта" classname="com.example.tests.HoversTest" time="2.125">
+    <properties>
+      <property name="name" value="setUp"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="6076fa53-84ea-4980-bd15-1057ea9f0be8"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="6076fa53-84ea-4980-bd15-1057ea9f0be8"/>
+      <property name="name" value="tearDown"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="3b0fe6b6-b505-41f3-b5fb-dcc428d42cc5"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="3b0fe6b6-b505-41f3-b5fb-dcc428d42cc5"/>
+    </properties>
+  </testcase>
+  <testcase name="Наведение на карточку 0: подпись «name: user1»" classname="com.example.tests.HoversTest" time="2.428">
+    <properties>
+      <property name="name" value="setUp"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="71718e4a-48be-4fb6-9e3a-8c292f5637cb"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="71718e4a-48be-4fb6-9e3a-8c292f5637cb"/>
+      <property name="allure.parameter" value="arg0"/>
+      <property name="value" value="0"/>
+      <property name="allure.parameter" value="arg1"/>
+      <property name="value" value="name: user1"/>
+      <property name="name" value="tearDown"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="07df03ce-63b0-44bf-8370-78bd23827661"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="07df03ce-63b0-44bf-8370-78bd23827661"/>
+    </properties>
+  </testcase>
+  <testcase name="Наведение на карточку 1: подпись «name: user2»" classname="com.example.tests.HoversTest" time="2.597">
+    <properties>
+      <property name="name" value="setUp"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="a2162283-3233-4c8a-845f-105e7731c246"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="a2162283-3233-4c8a-845f-105e7731c246"/>
+      <property name="allure.parameter" value="arg0"/>
+      <property name="value" value="1"/>
+      <property name="allure.parameter" value="arg1"/>
+      <property name="value" value="name: user2"/>
+      <property name="name" value="tearDown"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="fcc7b939-4733-4a46-88dd-968559782bb0"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="fcc7b939-4733-4a46-88dd-968559782bb0"/>
+    </properties>
+  </testcase>
+  <testcase name="Наведение на карточку 2: подпись «name: user3»" classname="com.example.tests.HoversTest" time="2.53">
+    <properties>
+      <property name="name" value="setUp"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="d662732b-43ac-4b5f-b643-ce066aac9bfe"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="d662732b-43ac-4b5f-b643-ce066aac9bfe"/>
+      <property name="allure.parameter" value="arg0"/>
+      <property name="value" value="2"/>
+      <property name="allure.parameter" value="arg1"/>
+      <property name="value" value="name: user3"/>
+      <property name="name" value="tearDown"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="4a5c6769-5c88-4889-9292-1510babc3651"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="4a5c6769-5c88-4889-9292-1510babc3651"/>
+    </properties>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[Dec 18, 2026 3:59:35 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 159
+Dec 18, 2026 3:59:37 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 159
+Dec 18, 2026 3:59:39 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 159
+Dec 18, 2026 3:59:42 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 159
+]]></system-err>
+</testsuite>

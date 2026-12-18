@@ -1,16 +1,14 @@
 package com.example.pages;
 
-import com.codeborne.selenide.SelenideElement;
+import com.example.elements.Dropdown;
 import io.qameta.allure.Step;
 
-import static com.codeborne.selenide.Condition.text;
-import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.open;
 
 public class DropdownPage extends BasePage<DropdownPage> {
 
-    private final SelenideElement dropdown = $("#dropdown");
+    private final Dropdown dropdown = new Dropdown($("#dropdown"));
 
     @Override
     protected void load() {
@@ -19,23 +17,23 @@ public class DropdownPage extends BasePage<DropdownPage> {
 
     @Override
     public void isLoaded() {
-        dropdown.shouldBe(visible);
+        dropdown.shouldBeVisible();
     }
 
     @Step("Выбор опции в выпадающем списке: {option}")
     public DropdownPage selectOption(String option) {
-        dropdown.selectOption(option);
+        dropdown.select(option);
         return this;
     }
 
     @Step("Получение текущей выбранной опции")
     public String getSelectedOption() {
-        return dropdown.getSelectedOption().getText();
+        return dropdown.selectedText();
     }
 
     @Step("Проверка, что выбрана опция: {expected}")
     public DropdownPage verifySelectedOption(String expected) {
-        dropdown.getSelectedOption().shouldHave(text(expected));
+        dropdown.shouldHaveSelected(expected);
         return this;
     }
 }

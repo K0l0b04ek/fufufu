@@ -1,23 +1,23 @@
 package com.example.pages;
 
-import com.codeborne.selenide.SelenideElement;
+import com.example.elements.Button;
+import com.example.elements.FlashMessage;
+import com.example.elements.TextInput;
 import io.qameta.allure.Step;
 
-import static com.codeborne.selenide.Condition.text;
-import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.open;
 
 /**
  * Page Object страницы логина.
- * Все локаторы — CSS-селекторы, поля приватные.
+ * Работает с компонентами-обёртками, а не с «сырыми» SelenideElement.
  */
 public class LoginPage extends BasePage<LoginPage> {
 
-    private final SelenideElement usernameInput = $("#username");
-    private final SelenideElement passwordInput = $("#password");
-    private final SelenideElement loginButton = $("button[type='submit']");
-    private final SelenideElement flashMessage = $("#flash");
+    private final TextInput usernameInput = new TextInput($("#username"));
+    private final TextInput passwordInput = new TextInput($("#password"));
+    private final Button loginButton = new Button($("button[type='submit']"));
+    private final FlashMessage flashMessage = new FlashMessage($("#flash"));
 
     @Override
     protected void load() {
@@ -26,18 +26,18 @@ public class LoginPage extends BasePage<LoginPage> {
 
     @Override
     public void isLoaded() {
-        usernameInput.shouldBe(visible);
+        usernameInput.shouldBeVisible();
     }
 
     @Step("Ввод имени пользователя: {username}")
     public LoginPage enterUsername(String username) {
-        usernameInput.setValue(username);
+        usernameInput.type(username);
         return this;
     }
 
     @Step("Ввод пароля")
     public LoginPage enterPassword(String password) {
-        passwordInput.setValue(password);
+        passwordInput.type(password);
         return this;
     }
 
@@ -55,17 +55,16 @@ public class LoginPage extends BasePage<LoginPage> {
 
     @Step("Получение flash-сообщения")
     public String getFlashMessage() {
-        flashMessage.shouldBe(visible);
-        return flashMessage.getText();
+        return flashMessage.text();
     }
 
     @Step("Проверка, что flash-сообщение содержит: {expectedText}")
     public LoginPage verifyFlashMessageContains(String expectedText) {
-        flashMessage.shouldHave(text(expectedText));
+        flashMessage.shouldContain(expectedText);
         return this;
     }
 
-    // Chain of Invocations: цепочка вызовов
+    // Chain of Invocations
     @Step("Вход с логином и паролем")
     public SecureAreaPage loginAs(String username, String password) {
         return enterUsername(username)

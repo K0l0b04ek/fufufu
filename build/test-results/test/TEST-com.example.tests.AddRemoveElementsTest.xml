@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Тесты Add/Remove Elements" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-18T00:58:55.939Z" hostname="kostya-10n" time="16.264">
+  <properties>
+    <property name="name" value="configureSelenide"/>
+    <property name="allure.fixture" value="prepare"/>
+    <property name="event" value="start"/>
+    <property name="uuid" value="4d1d35f2-c19c-49f0-ba2b-cdd40965bb84"/>
+    <property name="allure.fixture" value="prepare"/>
+    <property name="event" value="stop"/>
+    <property name="uuid" value="4d1d35f2-c19c-49f0-ba2b-cdd40965bb84"/>
+  </properties>
+  <testcase name="Добавление 1 элементов" classname="com.example.tests.AddRemoveElementsTest" time="5.25">
+    <properties>
+      <property name="name" value="setUp"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="ce98e784-ff8c-466c-a9be-0bf1abbceceb"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="ce98e784-ff8c-466c-a9be-0bf1abbceceb"/>
+      <property name="allure.parameter" value="arg0"/>
+      <property name="value" value="1"/>
+      <property name="name" value="tearDown"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="807a1fc3-3b29-4de3-8e6c-7cf004afa11d"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="807a1fc3-3b29-4de3-8e6c-7cf004afa11d"/>
+    </properties>
+  </testcase>
+  <testcase name="Добавление 3 элементов" classname="com.example.tests.AddRemoveElementsTest" time="2.498">
+    <properties>
+      <property name="name" value="setUp"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="45b4d3df-914e-406c-a98a-b7e938edc39e"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="45b4d3df-914e-406c-a98a-b7e938edc39e"/>
+      <property name="allure.parameter" value="arg0"/>
+      <property name="value" value="3"/>
+      <property name="name" value="tearDown"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="6efdbe66-024a-4f6f-8c05-9d1a51def363"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="6efdbe66-024a-4f6f-8c05-9d1a51def363"/>
+    </properties>
+  </testcase>
+  <testcase name="Добавление 5 элементов" classname="com.example.tests.AddRemoveElementsTest" time="2.481">
+    <properties>
+      <property name="name" value="setUp"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="d49800ec-1005-480a-9f2e-e391164cd938"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="d49800ec-1005-480a-9f2e-e391164cd938"/>
+      <property name="allure.parameter" value="arg0"/>
+      <property name="value" value="5"/>
+      <property name="name" value="tearDown"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="4eba86f4-169a-4038-8a83-23c003845b29"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="4eba86f4-169a-4038-8a83-23c003845b29"/>
+    </properties>
+  </testcase>
+  <testcase name="Удаление одного элемента уменьшает количество на 1" classname="com.example.tests.AddRemoveElementsTest" time="2.44">
+    <properties>
+      <property name="name" value="setUp"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="4e99231e-23cc-4b8a-8ec4-adbb94a397d2"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="4e99231e-23cc-4b8a-8ec4-adbb94a397d2"/>
+      <property name="name" value="tearDown"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="f8b25770-76a8-4913-9317-b236d20650af"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="f8b25770-76a8-4913-9317-b236d20650af"/>
+    </properties>
+  </testcase>
+  <testcase name="Удаление всех элементов оставляет пустой список" classname="com.example.tests.AddRemoveElementsTest" time="2.854">
+    <properties>
+      <property name="name" value="setUp"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="56667d78-2118-4e63-a027-c144e2780e77"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="56667d78-2118-4e63-a027-c144e2780e77"/>
+      <property name="name" value="tearDown"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="2aa59f1c-9f9e-4e20-a21e-d806ffe3b9ca"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="2aa59f1c-9f9e-4e20-a21e-d806ffe3b9ca"/>
+    </properties>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[Dec 18, 2026 3:58:59 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 159
+Dec 18, 2026 3:59:02 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 159
+Dec 18, 2026 3:59:04 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 159
+Dec 18, 2026 3:59:07 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 159
+Dec 18, 2026 3:59:09 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 159
+]]></system-err>
+</testsuite>

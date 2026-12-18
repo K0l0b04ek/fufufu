@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Confirm" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-18T00:59:56.521Z" hostname="kostya-10n" time="4.596">
+  <properties/>
+  <testcase name="Принятие: результат «You clicked: Ok»" classname="com.example.tests.JsAlertsTest$ConfirmDialog" time="2.275">
+    <properties>
+      <property name="name" value="setUp"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="fe5790fe-1603-47ea-9af0-c8696d405da3"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="fe5790fe-1603-47ea-9af0-c8696d405da3"/>
+      <property name="name" value="tearDown"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="d04e0811-33da-475e-b158-92f7c6b5435c"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="d04e0811-33da-475e-b158-92f7c6b5435c"/>
+    </properties>
+  </testcase>
+  <testcase name="Отклонение: результат «You clicked: Cancel»" classname="com.example.tests.JsAlertsTest$ConfirmDialog" time="2.29">
+    <properties>
+      <property name="name" value="setUp"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="34aedf8e-7b98-4df4-affe-bd03ff6e6f46"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="34aedf8e-7b98-4df4-affe-bd03ff6e6f46"/>
+      <property name="name" value="tearDown"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="506da48b-e6c5-414a-b37c-6115c5d3c1f1"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="506da48b-e6c5-414a-b37c-6115c5d3c1f1"/>
+    </properties>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[Dec 18, 2026 3:59:56 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 159
+Dec 18, 2026 3:59:59 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 159
+]]></system-err>
+</testsuite>

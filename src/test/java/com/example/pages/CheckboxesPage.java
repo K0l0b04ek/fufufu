@@ -1,11 +1,9 @@
 package com.example.pages;
 
 import com.codeborne.selenide.ElementsCollection;
-import com.codeborne.selenide.SelenideElement;
+import com.example.elements.Checkbox;
 import io.qameta.allure.Step;
 
-import static com.codeborne.selenide.Condition.checked;
-import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.$$;
 import static com.codeborne.selenide.Selenide.open;
 
@@ -20,23 +18,22 @@ public class CheckboxesPage extends BasePage<CheckboxesPage> {
 
     @Override
     public void isLoaded() {
-        checkboxes.first().shouldBe(visible);
+        checkbox(0).shouldBeVisible();
+    }
+
+    private Checkbox checkbox(int index) {
+        return new Checkbox(checkboxes.get(index));
     }
 
     @Step("Переключение чекбокса с индексом {index}")
     public CheckboxesPage toggleCheckbox(int index) {
-        checkboxes.get(index).click();
+        checkbox(index).toggle();
         return this;
     }
 
     @Step("Проверка состояния чекбокса с индексом {index}, ожидается: {expected}")
     public CheckboxesPage verifyCheckboxState(int index, boolean expected) {
-        SelenideElement checkbox = checkboxes.get(index);
-        if (expected) {
-            checkbox.shouldBe(checked);
-        } else {
-            checkbox.shouldNotBe(checked);
-        }
+        checkbox(index).shouldBeInState(expected);
         return this;
     }
 

@@ -12,6 +12,11 @@ public record UserData(String username, String password) implements ValueObject 
         return new UserData("tomsmith", "SuperSecretPassword!");
     }
 
+    /** Учётные данные для страницы Basic Auth. */
+    public static UserData basicAuthUser() {
+        return new UserData("admin", "admin");
+    }
+
     public static UserData invalidUser() {
         return new UserData("invalid", "wrong");
     }

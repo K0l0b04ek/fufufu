@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="Тесты динамической загрузки" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-17T22:20:15.434Z" hostname="kostya-10n" time="9.523">
+<testsuite name="Тесты динамической загрузки" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-18T00:59:24.173Z" hostname="kostya-10n" time="7.461">
   <properties>
     <property name="name" value="configureSelenide"/>
     <property name="allure.fixture" value="prepare"/>
     <property name="event" value="start"/>
-    <property name="uuid" value="40e8d9d4-2e57-46eb-b005-b9178c0a487e"/>
+    <property name="uuid" value="58d876b3-a56d-4d40-ad00-5b9a7d9417b0"/>
     <property name="allure.fixture" value="prepare"/>
     <property name="event" value="stop"/>
-    <property name="uuid" value="40e8d9d4-2e57-46eb-b005-b9178c0a487e"/>
+    <property name="uuid" value="58d876b3-a56d-4d40-ad00-5b9a7d9417b0"/>
   </properties>
-  <testcase name="Ожидаемый текст: Hello World!" classname="com.example.tests.DynamicLoadingTest" time="9.49"/>
+  <testcase name="Ожидаемый текст: Hello World!" classname="com.example.tests.DynamicLoadingTest" time="7.443"/>
   <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[Dec 18, 2026 1:20:15 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+  <system-err><![CDATA[Dec 18, 2026 3:59:24 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
 WARNING: Unable to find CDP implementation matching 159
 ]]></system-err>
 </testsuite>

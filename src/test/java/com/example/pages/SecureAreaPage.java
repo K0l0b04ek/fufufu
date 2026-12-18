@@ -1,30 +1,29 @@
 package com.example.pages;
 
-import com.codeborne.selenide.SelenideElement;
+import com.example.elements.Button;
+import com.example.elements.FlashMessage;
 import io.qameta.allure.Step;
 
-import static com.codeborne.selenide.Condition.text;
-import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.$;
 
 public class SecureAreaPage extends BasePage<SecureAreaPage> {
 
-    private final SelenideElement flashMessage = $("#flash");
-    private final SelenideElement logoutButton = $("a[href='/logout']");
+    private final FlashMessage flashMessage = new FlashMessage($("#flash"));
+    private final Button logoutButton = new Button($("a[href='/logout']"));
 
     @Override
     public void isLoaded() {
-        logoutButton.shouldBe(visible);
+        logoutButton.shouldBeVisible();
     }
 
     @Step("Получение flash-сообщения защищённой зоны")
     public String getFlashMessage() {
-        return flashMessage.getText();
+        return flashMessage.text();
     }
 
     @Step("Проверка сообщения об успешном входе")
     public SecureAreaPage verifyLoginSuccess() {
-        flashMessage.shouldHave(text("You logged into a secure area!"));
+        flashMessage.shouldContain("You logged into a secure area!");
         return this;
     }
 

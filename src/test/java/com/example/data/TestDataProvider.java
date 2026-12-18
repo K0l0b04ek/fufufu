@@ -34,4 +34,29 @@ public final class TestDataProvider {
                 Arguments.of("Option 2")
         );
     }
+
+    public static Stream<Arguments> hoverCaptions() {
+        return Stream.of(
+                Arguments.of(0, "name: user1"),
+                Arguments.of(1, "name: user2"),
+                Arguments.of(2, "name: user3")
+        );
+    }
+
+    public static Stream<Arguments> tableEmails() {
+        return Stream.of(
+                Arguments.of("Smith", "jsmith@gmail.com"),
+                Arguments.of("Bach", "fbach@yahoo.com"),
+                Arguments.of("Doe", "jdoe@hotmail.com"),
+                Arguments.of("Conway", "tconway@earthlink.net")
+        );
+    }
+
+    public static Stream<Arguments> promptInputs() {
+        return Stream.of(
+                Arguments.of("hello"),
+                Arguments.of("12345"),
+                Arguments.of("test value")
+        );
+    }
 }

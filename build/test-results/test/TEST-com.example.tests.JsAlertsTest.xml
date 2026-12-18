@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Тесты JavaScript Alerts" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-18T00:59:44.520Z" hostname="kostya-10n" time="2.54">
+  <properties>
+    <property name="name" value="configureSelenide"/>
+    <property name="allure.fixture" value="prepare"/>
+    <property name="event" value="start"/>
+    <property name="uuid" value="3dc29889-c3ae-483e-b98c-d1e222a9cabc"/>
+    <property name="allure.fixture" value="prepare"/>
+    <property name="event" value="stop"/>
+    <property name="uuid" value="3dc29889-c3ae-483e-b98c-d1e222a9cabc"/>
+  </properties>
+  <testcase name="Alert: принятие отображает сообщение об успехе" classname="com.example.tests.JsAlertsTest" time="2.526">
+    <properties>
+      <property name="name" value="setUp"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="f96802c0-544c-4e5e-9b2b-1defd576ee44"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="f96802c0-544c-4e5e-9b2b-1defd576ee44"/>
+      <property name="name" value="tearDown"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="364f4cff-2049-4239-95e1-1c85a0aeee77"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="364f4cff-2049-4239-95e1-1c85a0aeee77"/>
+    </properties>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[Dec 18, 2026 3:59:44 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 159
+]]></system-err>
+</testsuite>

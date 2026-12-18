@@ -1,23 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="Тесты чекбоксов" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-17T22:19:59.696Z" hostname="kostya-10n" time="11.191">
+<testsuite name="Тесты чекбоксов" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-18T00:59:14.612Z" hostname="kostya-10n" time="4.942">
   <properties>
     <property name="name" value="configureSelenide"/>
     <property name="allure.fixture" value="prepare"/>
     <property name="event" value="start"/>
-    <property name="uuid" value="03856c7e-651b-443c-a370-d03bf0eb6dcc"/>
+    <property name="uuid" value="240966ad-aa6a-43b6-bb3e-dbb9eca02143"/>
     <property name="allure.fixture" value="prepare"/>
     <property name="event" value="stop"/>
-    <property name="uuid" value="03856c7e-651b-443c-a370-d03bf0eb6dcc"/>
+    <property name="uuid" value="240966ad-aa6a-43b6-bb3e-dbb9eca02143"/>
   </properties>
-  <testcase name="Переключить чекбокс 0, ожидается состояние=true" classname="com.example.tests.CheckboxesTest" time="8.392">
+  <testcase name="Переключить чекбокс 0, ожидается состояние=true" classname="com.example.tests.CheckboxesTest" time="2.544">
     <properties>
       <property name="name" value="setUp"/>
       <property name="allure.fixture" value="prepare"/>
       <property name="event" value="start"/>
-      <property name="uuid" value="a28efb80-ee62-43fe-bd76-7cfbdfc33abf"/>
+      <property name="uuid" value="7cabe436-bdb8-49d5-8da1-452f50c52a8a"/>
       <property name="allure.fixture" value="prepare"/>
       <property name="event" value="stop"/>
-      <property name="uuid" value="a28efb80-ee62-43fe-bd76-7cfbdfc33abf"/>
+      <property name="uuid" value="7cabe436-bdb8-49d5-8da1-452f50c52a8a"/>
       <property name="allure.parameter" value="arg0"/>
       <property name="value" value="0"/>
       <property name="allure.parameter" value="arg1"/>
@@ -25,21 +25,21 @@
       <property name="name" value="tearDown"/>
       <property name="allure.fixture" value="tear_down"/>
       <property name="event" value="start"/>
-      <property name="uuid" value="f5da448e-f6c1-490b-86cb-e484dd52a055"/>
+      <property name="uuid" value="faa87703-f8d1-45ce-8007-f575ae383687"/>
       <property name="allure.fixture" value="tear_down"/>
       <property name="event" value="stop"/>
-      <property name="uuid" value="f5da448e-f6c1-490b-86cb-e484dd52a055"/>
+      <property name="uuid" value="faa87703-f8d1-45ce-8007-f575ae383687"/>
     </properties>
   </testcase>
-  <testcase name="Переключить чекбокс 1, ожидается состояние=false" classname="com.example.tests.CheckboxesTest" time="2.248">
+  <testcase name="Переключить чекбокс 1, ожидается состояние=false" classname="com.example.tests.CheckboxesTest" time="2.341">
     <properties>
       <property name="name" value="setUp"/>
       <property name="allure.fixture" value="prepare"/>
       <property name="event" value="start"/>
-      <property name="uuid" value="58a6f633-aec0-440c-b159-4f78c2c3a719"/>
+      <property name="uuid" value="bb54fbe8-44c0-4022-be12-416e4ac2f481"/>
       <property name="allure.fixture" value="prepare"/>
       <property name="event" value="stop"/>
-      <property name="uuid" value="58a6f633-aec0-440c-b159-4f78c2c3a719"/>
+      <property name="uuid" value="bb54fbe8-44c0-4022-be12-416e4ac2f481"/>
       <property name="allure.parameter" value="arg0"/>
       <property name="value" value="1"/>
       <property name="allure.parameter" value="arg1"/>
@@ -47,16 +47,16 @@
       <property name="name" value="tearDown"/>
       <property name="allure.fixture" value="tear_down"/>
       <property name="event" value="start"/>
-      <property name="uuid" value="8cfe0778-0427-458e-87c8-459607d9af66"/>
+      <property name="uuid" value="a5f9beb6-cab2-4bc7-893e-025ee26f7e11"/>
       <property name="allure.fixture" value="tear_down"/>
       <property name="event" value="stop"/>
-      <property name="uuid" value="8cfe0778-0427-458e-87c8-459607d9af66"/>
+      <property name="uuid" value="a5f9beb6-cab2-4bc7-893e-025ee26f7e11"/>
     </properties>
   </testcase>
   <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[Dec 18, 2026 1:20:05 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+  <system-err><![CDATA[Dec 18, 2026 3:59:15 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
 WARNING: Unable to find CDP implementation matching 159
-Dec 18, 2026 1:20:08 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+Dec 18, 2026 3:59:17 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
 WARNING: Unable to find CDP implementation matching 159
 ]]></system-err>
 </testsuite>

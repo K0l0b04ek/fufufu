@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Тесты File Upload" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-18T00:59:31.729Z" hostname="kostya-10n" time="2.973">
+  <properties>
+    <property name="name" value="configureSelenide"/>
+    <property name="allure.fixture" value="prepare"/>
+    <property name="event" value="start"/>
+    <property name="uuid" value="746b18ea-f3e5-42e1-997d-c6d84fbfaa39"/>
+    <property name="allure.fixture" value="prepare"/>
+    <property name="event" value="stop"/>
+    <property name="uuid" value="746b18ea-f3e5-42e1-997d-c6d84fbfaa39"/>
+  </properties>
+  <testcase name="Загрузка текстового файла" classname="com.example.tests.FileUploadTest" time="2.957">
+    <properties>
+      <property name="name" value="setUp"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="fb9e9e02-d466-4b6b-bfba-1789931ac102"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="fb9e9e02-d466-4b6b-bfba-1789931ac102"/>
+      <property name="name" value="tearDown"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="0e2691a1-96d5-47b2-85ce-aeb07b5afa9d"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="0e2691a1-96d5-47b2-85ce-aeb07b5afa9d"/>
+    </properties>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[Dec 18, 2026 3:59:32 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 159
+]]></system-err>
+</testsuite>
