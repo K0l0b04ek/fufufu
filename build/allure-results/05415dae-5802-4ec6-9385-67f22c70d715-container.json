@@ -1,1 +1,0 @@
-{"uuid":"05415dae-5802-4ec6-9385-67f22c70d715","name":"Тесты Basic Auth","children":["a51032cd-8c85-46e1-923e-c9dfc3189355"],"befores":[{"name":"configureSelenide","status":"passed","stage":"finished","steps":[],"attachments":[],"parameters":[],"start":1797555552219,"stop":1797555552219}],"afters":[],"start":1797555552218,"stop":1797555554603}

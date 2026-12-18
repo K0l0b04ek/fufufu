@@ -5,6 +5,14 @@ on:
     branches: [main, master, develop]
   pull_request:
   workflow_dispatch:
+  schedule:
+    # Ночной прогон: накапливает историю стабильности и тренды Allure
+    - cron: '0 3 * * *'
+
+# Новый запуск в той же ветке отменяет предыдущий (кроме ночного)
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'schedule' }}
 
 permissions:
   contents: read
@@ -13,7 +21,9 @@ jobs:
   automation-tests:
     name: UI Automation Tests
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
+    outputs:
+      publish: ${{ steps.report.outputs.publish }}
 
     steps:
       - name: Checkout repository
@@ -31,8 +41,9 @@ jobs:
       - name: Setup Chrome
         uses: browser-actions/setup-chrome@v1
 
-      # Restore the latest history snapshot for this branch. A unique key is
-      # used below so every successful workflow can save a new snapshot.
+      # История метрик и Allure хранится в cache. Ключ уникален для каждого запуска,
+      # поэтому каждый успешный workflow сохраняет новый снимок; restore-keys
+      # подтягивает последний снимок этой ветки.
       - name: Restore metrics and Allure history
         uses: actions/cache/restore@v4
         with:
@@ -46,18 +57,30 @@ jobs:
       - name: Grant execute permission
         run: chmod +x ./gradlew
 
+      # В CI (переменная CI=true) упавшие тесты перезапускаются до 2 раз (см. build.gradle.kts).
+      # Тест, прошедший с повтора, считается flaky и попадает в метрики стабильности.
       - name: Run automated tests
         id: tests
         continue-on-error: true
         run: ./gradlew clean test --no-daemon --stacktrace
 
-      - name: Prepare previous Allure history
+      # Метрики: покрытие (по матрице) и стабильность (flaky, история по тестам).
+      # Пороги quality gate: нарушение делает шаг красным, но отчёты всё равно собираются.
+      - name: Collect coverage and stability metrics
+        id: metrics
         if: always()
+        continue-on-error: true
         run: |
-          if [ -d .allure-history ] && [ -d build/allure-results ]; then
-            mkdir -p build/allure-results/history
-            cp -R .allure-history/. build/allure-results/history/
-          fi
+          python3 scripts/collect_metrics.py \
+            --history-file .metrics-history/history.json \
+            --min-success-rate 90 \
+            --max-flaky-rate 10 \
+            --min-coverage 50
+
+      # environment.properties, executor.json, categories.json и история для трендов
+      - name: Prepare Allure results
+        if: always()
+        run: python3 scripts/prepare_allure_results.py --history-dir .allure-history
 
       - name: Generate Allure Report
         if: always()
@@ -65,17 +88,32 @@ jobs:
         run: |
           if [ -d build/allure-results ] && [ "$(find build/allure-results -type f | wc -l)" -gt 0 ]; then
             ./gradlew allureReport --no-daemon
-            if [ -d build/reports/allure-report/history ]; then
-              mkdir -p .allure-history
-              cp -R build/reports/allure-report/history/. .allure-history/
-            fi
           else
             echo "Allure results not found; report was not generated."
           fi
 
-      - name: Collect test metrics and update history
+      # Плагин кладёт отчёт в build/reports/allure-report/allureReport
+      - name: Save Allure history for the next run
         if: always()
-        run: python3 scripts/collect_metrics.py --history-file .metrics-history/history.json
+        run: |
+          REPORT_DIR=build/reports/allure-report/allureReport
+          if [ -d "$REPORT_DIR/history" ]; then
+            rm -rf .allure-history
+            mkdir -p .allure-history
+            cp -R "$REPORT_DIR/history/." .allure-history/
+          fi
+
+      - name: Check report and decide on publishing
+        id: report
+        if: always()
+        run: |
+          if [ -f build/reports/allure-report/allureReport/index.html ] \
+             && [ "${{ github.event_name }}" != "pull_request" ] \
+             && [ "${{ github.ref_name }}" = "${{ github.event.repository.default_branch }}" ]; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Publish metrics to GitHub Actions Summary
         if: always()
@@ -85,6 +123,12 @@ jobs:
           else
             echo "## Test metrics unavailable" >> "$GITHUB_STEP_SUMMARY"
             echo "No metrics report was generated." >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ "${{ steps.report.outputs.publish }}" = "true" ]; then
+            OWNER="${GITHUB_REPOSITORY%%/*}"
+            NAME="${GITHUB_REPOSITORY##*/}"
+            echo "" >> "$GITHUB_STEP_SUMMARY"
+            echo "📊 Allure dashboard: https://${OWNER}.github.io/${NAME}/" >> "$GITHUB_STEP_SUMMARY"
           fi
 
       - name: Save metrics and Allure history
@@ -111,6 +155,32 @@ jobs:
             build/reports/metrics/
             .metrics-history/history.json
 
-      - name: Fail workflow if tests failed
-        if: always() && steps.tests.outcome == 'failure'
-        run: exit 1
+      # Отчёт Allure для GitHub Pages (только ветка по умолчанию, не PR)
+      - name: Upload Allure report for GitHub Pages
+        if: always() && steps.report.outputs.publish == 'true'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: build/reports/allure-report/allureReport
+
+      - name: Fail workflow if tests or quality gate failed
+        if: always() && (steps.tests.outcome == 'failure' || steps.metrics.outcome == 'failure')
+        run: |
+          echo "tests: ${{ steps.tests.outcome }}, quality gate: ${{ steps.metrics.outcome }}"
+          exit 1
+
+  deploy-report:
+    name: Publish Allure dashboard
+    needs: automation-tests
+    # Отчёт публикуем даже если тесты упали: именно тогда он нужнее всего
+    if: always() && needs.automation-tests.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

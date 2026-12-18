@@ -1,0 +1,14 @@
+# Gradle / сборка
+.gradle/
+build/
+out/
+*.class
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Локальная история метрик и Allure
+.metrics-history/
+.allure-history/

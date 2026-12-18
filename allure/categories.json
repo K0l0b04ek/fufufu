@@ -1,0 +1,24 @@
+[
+  {
+    "name": "Timeouts",
+    "matchedStatuses": ["broken", "failed"],
+    "messageRegex": ".*(TimeoutException|timed out|Timeout).*"
+  },
+  {
+    "name": "Element not found (locator / page changed)",
+    "matchedStatuses": ["broken", "failed"],
+    "messageRegex": ".*(Element not found|NoSuchElement).*"
+  },
+  {
+    "name": "Product defects (failed assertions)",
+    "matchedStatuses": ["failed"]
+  },
+  {
+    "name": "Test defects (errors in test code / environment)",
+    "matchedStatuses": ["broken"]
+  },
+  {
+    "name": "Skipped / disabled tests",
+    "matchedStatuses": ["skipped"]
+  }
+]

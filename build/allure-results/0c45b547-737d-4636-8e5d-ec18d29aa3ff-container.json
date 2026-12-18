@@ -1,1 +1,0 @@
-{"uuid":"0c45b547-737d-4636-8e5d-ec18d29aa3ff","name":"Тесты File Upload","children":["0b2bf7d0-6f35-4913-bad6-c79da530cbb4"],"befores":[{"name":"configureSelenide","status":"passed","stage":"finished","steps":[],"attachments":[],"parameters":[],"start":1797555571730,"stop":1797555571731}],"afters":[],"start":1797555571730,"stop":1797555574709}
