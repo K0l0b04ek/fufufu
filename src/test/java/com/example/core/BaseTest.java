@@ -14,26 +14,26 @@ import static com.codeborne.selenide.Selenide.closeWebDriver;
  */
 public abstract class BaseTest {
 
+    private static final String ALLURE_LISTENER = "AllureSelenide";
+
     @BeforeAll
     static void configureSelenide() {
         Configuration.baseUrl = "https://the-internet.herokuapp.com";
-        Configuration.timeout = 10000;
+        Configuration.timeout = 10_000;
         Configuration.browserSize = "1920x1080";
-        Configuration.headless = true;
-
-        SelenideLogger.addListener("AllureSelenide",
-                new AllureSelenide()
-                        .screenshots(true)
-                        .savePageSource(true));
+        // headless не задаём: его определяет selenide.headless из build.gradle.kts,
+        // поэтому локально можно запустить с -Dselenide.headless=false
     }
 
     @BeforeEach
-    void setUp() {
-        // отдельная сессия на каждый тест
+    void startSession() {
+        SelenideLogger.addListener(ALLURE_LISTENER,
+                new AllureSelenide().screenshots(true).savePageSource(true));
     }
 
     @AfterEach
-    void tearDown() {
+    void stopSession() {
+        SelenideLogger.removeListener(ALLURE_LISTENER);
         closeWebDriver();
     }
 }
