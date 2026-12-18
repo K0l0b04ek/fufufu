@@ -34,7 +34,7 @@ RESULTS_DIR = Path("build/test-results/test")
 OUTPUT_DIR = Path("build/reports/metrics")
 DEFAULT_HISTORY = Path(".metrics-history/history.json")
 DEFAULT_MATRIX = Path("docs/coverage-matrix.md")
-HISTORY_LIMIT = 20
+HISTORY_LIMIT = 100
 
 # Короткие коды статусов для компактного хранения истории по каждому тесту
 CODE = {"PASSED": "P", "FLAKY": "X", "FAILED": "F", "ERROR": "E", "SKIPPED": "S"}
